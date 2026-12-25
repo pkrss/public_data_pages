@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-color-scheme="intl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tools Data — pkrss</title>
   <meta name="description" content="Open, free public data sources from around the world: Finance (crypto &amp; forex), Weather, Earthquakes, Air quality, and GDP. Anyone may use this page freely and embed it in any iframe. Free public APIs only." />
   <meta name="color-scheme" content="light dark" />
-  <link rel="stylesheet" href="./css/style.css?v=20261225b" />
+  <link rel="stylesheet" href="./css/style.css?v=20261225e" />
 </head>
 <body>
   <div class="app" id="app">
@@ -18,27 +18,62 @@
         <button type="button" class="tab" role="tab" aria-selected="false" data-tab="air" data-i18n="Air quality">Air quality</button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-tab="gdp" data-i18n="GDP">GDP</button>
       </nav>
-      <div class="hd-actions">
-        <label class="field" title="Popup background opacity" data-i18n-title="Popup background opacity">
-          <span data-i18n="Opacity">Opacity</span>
-          <input id="bgOpacity" type="range" min="10" max="100" step="1" value="90" aria-label="Popup background opacity" />
-          <span id="bgOpacityVal" class="val">90%</span>
-        </label>
-        <label class="field" id="colorSchemeWrap" title="Up/down colors" data-i18n-title="Up/down colors">
-          <span data-i18n="Up/down colors">Up/down colors</span>
-          <select id="colorScheme" aria-label="Up/down colors">
-            <option value="cn" data-i18n="Red up green down">Red up / green down</option>
-            <option value="intl" data-i18n="Green up red down">Green up / red down</option>
-          </select>
-        </label>
-      </div>
     </header>
 
     <main class="panel">
       <section class="panel-body is-active" data-panel="finance" role="tabpanel">
-        <div class="subtabs" role="tablist" aria-label="Finance sources">
-          <button type="button" class="subtab is-active" role="tab" aria-selected="true" data-finance-tab="crypto" data-i18n="Crypto">Crypto</button>
-          <button type="button" class="subtab" role="tab" aria-selected="false" data-finance-tab="forex" data-i18n="Forex">Forex</button>
+        <div class="subtabs-row">
+          <div class="subtabs" role="tablist" aria-label="Finance sources">
+            <button type="button" class="subtab is-active" role="tab" aria-selected="true" data-finance-tab="crypto" data-i18n="Crypto">Crypto</button>
+            <button type="button" class="subtab" role="tab" aria-selected="false" data-finance-tab="forex" data-i18n="Forex">Forex</button>
+          </div>
+          <div class="field" id="colorSchemeWrap" title="Up/down colors" data-i18n-title="Up/down colors">
+            <button
+              type="button"
+              id="colorScheme"
+              class="color-scheme-btn"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="colorSchemeList"
+              aria-label="Up/down colors"
+              data-i18n-aria-label="Up/down colors"
+            >
+              <span class="color-scheme-val" data-scheme-val="cn" hidden><span class="sym-red">▲</span>/<span class="sym-green">▼</span></span>
+              <span class="color-scheme-val" data-scheme-val="intl"><span class="sym-green">▲</span>/<span class="sym-red">▼</span></span>
+              <span class="color-scheme-caret" aria-hidden="true">▾</span>
+            </button>
+            <ul
+              id="colorSchemeList"
+              class="color-scheme-list"
+              role="listbox"
+              aria-label="Up/down colors"
+              data-i18n-aria-label="Up/down colors"
+              hidden
+            >
+              <li
+                class="color-scheme-opt"
+                role="option"
+                data-value="cn"
+                aria-selected="false"
+                aria-label="Red up green down"
+                data-i18n-aria-label="Red up green down"
+                tabindex="-1"
+              >
+                <span class="sym-red">▲</span>/<span class="sym-green">▼</span>
+              </li>
+              <li
+                class="color-scheme-opt"
+                role="option"
+                data-value="intl"
+                aria-selected="true"
+                aria-label="Green up red down"
+                data-i18n-aria-label="Green up red down"
+                tabindex="-1"
+              >
+                <span class="sym-green">▲</span>/<span class="sym-red">▼</span>
+              </li>
+            </ul>
+          </div>
         </div>
         <div class="pane is-active" data-finance-panel="crypto" role="tabpanel">
           <div class="toolbar">
@@ -181,6 +216,6 @@
       <p class="ft-disclaimer" data-i18n="Disclaimer">Data comes from third-party public APIs and is for general information only, provided “as is” without warranty of accuracy, completeness or timeliness. It is not investment, financial, weather, disaster-relief or legal advice. Third-party terms and licenses still apply; use at your own risk. See the project README for full details.</p>
     </footer>
   </div>
-  <script type="module" src="./js/app.js?v=20261225b"></script>
+  <script type="module" src="./js/app.js?v=20261225e"></script>
 </body>
 </html>

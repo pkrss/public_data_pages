@@ -10,8 +10,6 @@ const STRINGS = {
     Earthquakes: 'Earthquakes',
     'Air quality': 'Air quality',
     GDP: 'GDP',
-    Opacity: 'Opacity',
-    'Popup background opacity': 'Popup background opacity',
     'Up/down colors': 'Up/down colors',
     'Red up green down': 'Red up / green down',
     'Green up red down': 'Green up / red down',
@@ -75,8 +73,6 @@ const STRINGS = {
     Earthquakes: '地震',
     'Air quality': '空气质量',
     GDP: 'GDP',
-    Opacity: '透明度',
-    'Popup background opacity': '弹窗背景透明度',
     'Up/down colors': '涨跌颜色',
     'Red up green down': '红涨绿跌',
     'Green up red down': '绿涨红跌',
@@ -184,6 +180,9 @@ export function applyDom(root = document) {
   root.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
     el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
   });
+  root.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
+    el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria-label')));
+  });
 }
 
 export function storeGet(key, fallback) {
@@ -260,14 +259,8 @@ export function escapeHtml(s) {
     .replace(/'/g, '&#39;');
 }
 
-export function clampFinanceBgOpacity(v) {
-  const n = Number(v);
-  if (!Number.isFinite(n)) return 0.9;
-  return Math.min(1, Math.max(0.1, n));
-}
-
 export function normalizeFinanceColorScheme(v) {
-  return v === 'intl' ? 'intl' : 'cn';
+  return v === 'cn' ? 'cn' : 'intl';
 }
 
 export function formatFinanceNum(v, digits = 8) {
@@ -316,23 +309,20 @@ export function handleDataDialogClose() {
     url.searchParams.delete('tool');
     history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
   }
-  applyDataDialogOpacity();
 }
 
-export function applyDataDialogOpacity() {
-  const a = clampFinanceBgOpacity(storeGet('financeBgOpacity', 0.9));
-  const pct = Math.round(a * 100);
-  document.documentElement.style.setProperty('--panel-alpha', String(a));
-  const range = document.getElementById('bgOpacity');
-  if (range) range.value = String(pct);
-  const val = document.getElementById('bgOpacityVal');
-  if (val) val.textContent = `${pct}%`;
+export function syncFinanceColorSchemeControl(scheme) {
+  const s = normalizeFinanceColorScheme(scheme);
+  document.querySelectorAll('#colorScheme [data-scheme-val]').forEach((el) => {
+    el.hidden = el.dataset.schemeVal !== s;
+  });
+  document.querySelectorAll('#colorSchemeList [role="option"]').forEach((el) => {
+    el.setAttribute('aria-selected', el.dataset.value === s ? 'true' : 'false');
+  });
 }
 
 export function applyFinanceDialogChrome() {
-  applyDataDialogOpacity();
-  const scheme = normalizeFinanceColorScheme(storeGet('financeColorScheme', 'cn'));
+  const scheme = normalizeFinanceColorScheme(storeGet('financeColorScheme', 'intl'));
   document.documentElement.dataset.colorScheme = scheme;
-  const sel = document.getElementById('colorScheme');
-  if (sel) sel.value = scheme;
+  syncFinanceColorSchemeControl(scheme);
 }

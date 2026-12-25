@@ -19,7 +19,7 @@ Query params:
 
 - `?tool=finance|weather|earthquakes|air|gdp` — initial tab (aliases: `quake`, `quakes`, `air-quality`)
 - `?lang=zh_CN|en` — UI language (defaults to browser language)
-- `?embed=1` — compact embed mode: hides settings such as opacity and up/down colors, and removes panel borders and shadows (suitable for embedding in third-party pages)
+- `?embed=1` — compact embed mode: hides settings such as up/down colors, and removes panel borders and shadows (suitable for embedding in third-party pages)
 
 Translations for other languages are provided through the i18n dictionary in `js/core.js`. English is the source and default language; keep source code and documentation in English.
 

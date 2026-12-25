@@ -1,13 +1,12 @@
-/** Entry: tabs, opacity / color scheme, and data panels. */
+/** Entry: tabs, color scheme, and data panels. */
 import {
   initI18n,
   applyDom,
   storeGet,
   storeSet,
-  clampFinanceBgOpacity,
   normalizeFinanceColorScheme,
-  applyDataDialogOpacity,
   applyFinanceDialogChrome,
+  syncFinanceColorSchemeControl,
   handleDataDialogClose,
   isEmbedMode,
 } from './core.js';
@@ -63,6 +62,76 @@ function switchTab(tab) {
   }
 }
 
+function wireColorSchemePicker() {
+  const btn = $('#colorScheme');
+  const list = $('#colorSchemeList');
+  if (!btn || !list) return;
+  const opts = () => [...list.querySelectorAll('[role="option"]')];
+  const onDocPointer = (e) => {
+    if (!e.target.closest('#colorSchemeWrap')) closeList();
+  };
+  const onDocKey = (e) => {
+    if (e.key === 'Escape') closeList(true);
+  };
+  const setOpen = (open, focusOption = false) => {
+    list.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      document.addEventListener('pointerdown', onDocPointer, true);
+      document.addEventListener('keydown', onDocKey);
+      if (focusOption) {
+        const current = opts().find((el) => el.getAttribute('aria-selected') === 'true') || opts()[0];
+        current?.focus();
+      }
+    } else {
+      document.removeEventListener('pointerdown', onDocPointer, true);
+      document.removeEventListener('keydown', onDocKey);
+    }
+  };
+  const closeList = (restoreFocus = false) => {
+    if (list.hidden) return;
+    setOpen(false);
+    if (restoreFocus) btn.focus();
+  };
+  const choose = (value) => {
+    storeSet('financeColorScheme', normalizeFinanceColorScheme(value));
+    applyFinanceDialogChrome();
+    closeList();
+    btn.focus();
+  };
+  btn.addEventListener('click', () => setOpen(list.hidden));
+  btn.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      setOpen(true, true);
+    }
+  });
+  list.addEventListener('click', (e) => {
+    const opt = e.target.closest('[role="option"]');
+    if (opt) choose(opt.dataset.value);
+  });
+  list.addEventListener('keydown', (e) => {
+    const items = opts();
+    const idx = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!items.length) return;
+      const step = e.key === 'ArrowDown' ? 1 : -1;
+      const next = (idx + step + items.length) % items.length;
+      items[next]?.focus();
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const item = items[idx];
+      if (item) choose(item.dataset.value);
+    } else if (e.key === 'Tab') {
+      closeList(true);
+    }
+  });
+  btn.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeList(true);
+  });
+}
+
 function wireUi() {
   $('#app')?.addEventListener('click', (e) => {
     const tabBtn = e.target.closest('[data-tab]');
@@ -77,16 +146,7 @@ function wireUi() {
       switchFinanceTab(finBtn.dataset.financeTab);
     }
   });
-  $('#bgOpacity')?.addEventListener('input', (e) => {
-    const pct = Number(e.target.value);
-    if (!Number.isFinite(pct)) return;
-    storeSet('financeBgOpacity', clampFinanceBgOpacity(pct / 100));
-    applyDataDialogOpacity();
-  });
-  $('#colorScheme')?.addEventListener('change', (e) => {
-    storeSet('financeColorScheme', normalizeFinanceColorScheme(e.target.value));
-    applyFinanceDialogChrome();
-  });
+  wireColorSchemePicker();
   $('#financeForexFilter')?.addEventListener('input', (e) => renderFinanceForexTable(e.target.value || ''));
   $('#btnFinanceForexRefresh')?.addEventListener('click', (e) => {
     e.preventDefault();
