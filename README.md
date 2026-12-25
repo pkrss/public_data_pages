@@ -3,7 +3,7 @@ third public views for news.pkrss.com
 
 ## Tools Data (iframe embed)
 
-Public data page: **https://public_data_pages.pkrss.com/**
+Public data page: **https://public-data-pages.pkrss.com/**
 
 Tabs: Finance (Crypto / Forex), Weather, Earthquakes, Air quality, GDP.
 Free public APIs only: CoinGecko, Frankfurter/ECB, Open-Meteo, USGS, World Bank Open Data.
@@ -17,7 +17,7 @@ Embed example:
 
 ```html
 <iframe
-  src="https://public_data_pages.pkrss.com/?tool=finance&lang=zh_CN"
+  src="https://public-data-pages.pkrss.com/?tool=finance&lang=zh_CN"
   style="width:100%;height:640px;border:0;border-radius:8px"
   loading="lazy"
   title="Tools Data"
