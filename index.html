@@ -4,14 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tools Data — pkrss</title>
-  <meta name="description" content="Free public data: Finance (crypto &amp; forex), Weather, Earthquakes, Air quality, and GDP. Free public APIs only. Embeddable via iframe." />
+  <meta name="description" content="Open, free public data sources from around the world: Finance (crypto &amp; forex), Weather, Earthquakes, Air quality, and GDP. Anyone may use this page freely and embed it in any iframe. Free public APIs only." />
   <meta name="color-scheme" content="light dark" />
-  <link rel="stylesheet" href="./css/style.css?v=20261225a" />
+  <link rel="stylesheet" href="./css/style.css?v=20261225b" />
 </head>
 <body>
   <div class="app" id="app">
     <header class="hd">
-      <h1 class="hd-title" data-i18n="Data">Data</h1>
       <nav class="tabs" role="tablist" aria-label="Data">
         <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="finance" data-i18n="Finance">Finance</button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-tab="weather" data-i18n="Weather">Weather</button>
@@ -173,8 +172,15 @@
         </div>
       </section>
     </main>
-    <footer class="ft">Sources: CoinGecko · Frankfurter/ECB · Open-Meteo · USGS · World Bank Open Data</footer>
+    <footer class="ft">
+      <p class="ft-purpose" data-i18n="Purpose">Open, free public data sources from around the world. Everyone may use this page freely and embed it in any iframe.</p>
+      <p class="ft-sources">
+        <span data-i18n="Sources">Sources</span>: CoinGecko · Frankfurter/ECB · Open-Meteo · USGS · World Bank Open Data
+        · <a href="https://github.com/pkrss/public_data_pages" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+      <p class="ft-disclaimer" data-i18n="Disclaimer">Data comes from third-party public APIs and is for general information only, provided “as is” without warranty of accuracy, completeness or timeliness. It is not investment, financial, weather, disaster-relief or legal advice. Third-party terms and licenses still apply; use at your own risk. See the project README for full details.</p>
+    </footer>
   </div>
-  <script type="module" src="./js/app.js?v=20261225a"></script>
+  <script type="module" src="./js/app.js?v=20261225b"></script>
 </body>
 </html>

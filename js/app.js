@@ -9,6 +9,7 @@ import {
   applyDataDialogOpacity,
   applyFinanceDialogChrome,
   handleDataDialogClose,
+  isEmbedMode,
 } from './core.js';
 import {
   switchFinanceTab,
@@ -146,6 +147,7 @@ function initialTab() {
 }
 
 initI18n();
+document.documentElement.classList.toggle('is-embed', isEmbedMode());
 applyDom(document);
 ensureGdpYearSelect();
 applyFinanceDialogChrome();

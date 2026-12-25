@@ -63,6 +63,10 @@ const STRINGS = {
     'Loading GDP…': 'Loading GDP…',
     'GDP loaded': 'GDP loaded',
     'GDP load failed': 'GDP load failed',
+    Purpose: 'Open, free public data sources from around the world. Everyone may use this page freely and embed it in any iframe.',
+    Sources: 'Sources',
+    Disclaimer:
+      'Data comes from third-party public APIs and is for general information only, provided “as is” without warranty of accuracy, completeness or timeliness. It is not investment, financial, weather, disaster-relief or legal advice. Third-party terms and licenses still apply; use at your own risk. See the project README for full details.',
   },
   zh_CN: {
     Data: '数据',
@@ -124,6 +128,10 @@ const STRINGS = {
     'Loading GDP…': '正在加载 GDP…',
     'GDP loaded': 'GDP 已加载',
     'GDP load failed': 'GDP 加载失败',
+    Purpose: '搜集全球各行业开源免费的公共数据源，所有人都可以任意使用，并可任意嵌套到 iframe 中。',
+    Sources: '数据来源',
+    Disclaimer:
+      '数据来自第三方公开数据接口，仅供一般信息参考，按“原样”提供，不保证准确性、完整性或及时性；不构成投资、交易、财务、气象、防灾或法律建议。第三方服务条款与许可仍然适用，使用风险由使用者自行承担。完整免责声明见项目 README。',
   },
 };
 
@@ -134,6 +142,15 @@ function normLang(raw) {
 }
 
 let lang = 'en';
+
+export function isEmbedMode() {
+  try {
+    const v = String(new URLSearchParams(location.search).get('embed') || '').toLowerCase();
+    return v === '1' || v === 'true' || v === 'yes';
+  } catch (_) {
+    return false;
+  }
+}
 
 export function initI18n() {
   let q = '';
