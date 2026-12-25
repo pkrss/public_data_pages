@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tools Data — pkrss</title>
+  <meta name="description" content="Free public data: Finance (crypto &amp; forex), Weather, Earthquakes, Air quality, and GDP. Free public APIs only. Embeddable via iframe." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="stylesheet" href="./css/style.css?v=20261225a" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="hd">
+      <h1 class="hd-title" data-i18n="Data">Data</h1>
+      <nav class="tabs" role="tablist" aria-label="Data">
+        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="finance" data-i18n="Finance">Finance</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="weather" data-i18n="Weather">Weather</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="earthquakes" data-i18n="Earthquakes">Earthquakes</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="air" data-i18n="Air quality">Air quality</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="gdp" data-i18n="GDP">GDP</button>
+      </nav>
+      <div class="hd-actions">
+        <label class="field" title="Popup background opacity" data-i18n-title="Popup background opacity">
+          <span data-i18n="Opacity">Opacity</span>
+          <input id="bgOpacity" type="range" min="10" max="100" step="1" value="90" aria-label="Popup background opacity" />
+          <span id="bgOpacityVal" class="val">90%</span>
+        </label>
+        <label class="field" id="colorSchemeWrap" title="Up/down colors" data-i18n-title="Up/down colors">
+          <span data-i18n="Up/down colors">Up/down colors</span>
+          <select id="colorScheme" aria-label="Up/down colors">
+            <option value="cn" data-i18n="Red up green down">Red up / green down</option>
+            <option value="intl" data-i18n="Green up red down">Green up / red down</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main class="panel">
+      <section class="panel-body is-active" data-panel="finance" role="tabpanel">
+        <div class="subtabs" role="tablist" aria-label="Finance sources">
+          <button type="button" class="subtab is-active" role="tab" aria-selected="true" data-finance-tab="crypto" data-i18n="Crypto">Crypto</button>
+          <button type="button" class="subtab" role="tab" aria-selected="false" data-finance-tab="forex" data-i18n="Forex">Forex</button>
+        </div>
+        <div class="pane is-active" data-finance-panel="crypto" role="tabpanel">
+          <div class="toolbar">
+            <input id="financeCryptoFilter" class="input" type="search" spellcheck="false" placeholder="Filter coin…" data-i18n-placeholder="Filter coin" />
+            <button type="button" id="btnFinanceCryptoRefresh" class="btn-ico" data-i18n-title="Refresh" title="Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>
+          </div>
+          <div id="financeCryptoStatus" class="status" aria-live="polite"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th data-i18n="Symbol">Symbol</th>
+                  <th data-i18n="Last price">Last price</th>
+                  <th data-i18n="24h change">24h change</th>
+                  <th data-i18n="Market cap">Market cap</th>
+                  <th data-i18n="Volume">Volume</th>
+                </tr>
+              </thead>
+              <tbody id="financeCryptoTbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="pane" data-finance-panel="forex" role="tabpanel" hidden>
+          <div class="toolbar">
+            <input id="financeForexFilter" class="input" type="search" spellcheck="false" placeholder="Filter currency…" data-i18n-placeholder="Filter currency" />
+            <button type="button" id="btnFinanceForexRefresh" class="btn-ico" data-i18n-title="Refresh" title="Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>
+          </div>
+          <div id="financeForexStatus" class="status" aria-live="polite"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="Pair">Pair</th>
+                  <th data-i18n="Rate">Rate</th>
+                  <th data-i18n="Rate date">Rate date</th>
+                </tr>
+              </thead>
+              <tbody id="financeForexTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-body" data-panel="weather" role="tabpanel" hidden>
+        <div class="toolbar">
+          <input id="weatherFilter" class="input" type="search" spellcheck="false" placeholder="Filter city…" data-i18n-placeholder="Filter city" />
+          <button type="button" id="btnWeatherRefresh" class="btn-ico" data-i18n-title="Refresh" title="Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>
+        </div>
+        <div id="weatherStatus" class="status" aria-live="polite"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="City">City</th>
+                <th data-i18n="Temperature">Temperature</th>
+                <th data-i18n="Humidity">Humidity</th>
+                <th data-i18n="Wind">Wind</th>
+                <th data-i18n="Weather code">Weather code</th>
+              </tr>
+            </thead>
+            <tbody id="weatherTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel-body" data-panel="earthquakes" role="tabpanel" hidden>
+        <div class="toolbar">
+          <input id="quakeFilter" class="input" type="search" spellcheck="false" placeholder="Filter place…" data-i18n-placeholder="Filter place" />
+          <button type="button" id="btnQuakeRefresh" class="btn-ico" data-i18n-title="Refresh" title="Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>
+        </div>
+        <div id="quakeStatus" class="status" aria-live="polite"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="Magnitude">Magnitude</th>
+                <th data-i18n="Place">Place</th>
+                <th data-i18n="Time">Time</th>
+                <th data-i18n="Depth">Depth</th>
+              </tr>
+            </thead>
+            <tbody id="quakeTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel-body" data-panel="air" role="tabpanel" hidden>
+        <div class="toolbar">
+          <input id="airFilter" class="input" type="search" spellcheck="false" placeholder="Filter city…" data-i18n-placeholder="Filter city" />
+          <button type="button" id="btnAirRefresh" class="btn-ico" data-i18n-title="Refresh" title="Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>
+        </div>
+        <div id="airStatus" class="status" aria-live="polite"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="City">City</th>
+                <th>AQI</th>
+                <th>PM2.5</th>
+                <th>PM10</th>
+              </tr>
+            </thead>
+            <tbody id="airTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel-body" data-panel="gdp" role="tabpanel" hidden>
+        <div class="toolbar">
+          <input id="gdpCountryFilter" class="input" type="search" spellcheck="false" placeholder="Filter country…" data-i18n-placeholder="Filter country" />
+          <label class="year-wrap">
+            <span class="sr-only" data-i18n="Year">Year</span>
+            <select id="gdpYear" class="input year" aria-label="Year"></select>
+          </label>
+          <button type="button" id="btnGdpRefresh" class="btn-ico" data-i18n-title="Refresh" title="Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>
+        </div>
+        <div id="gdpStatus" class="status" aria-live="polite"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="Country">Country</th>
+                <th data-i18n="Code">Code</th>
+                <th data-i18n="Year">Year</th>
+                <th data-i18n="GDP (US$)">GDP (US$)</th>
+              </tr>
+            </thead>
+            <tbody id="gdpTbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <footer class="ft">Sources: CoinGecko · Frankfurter/ECB · Open-Meteo · USGS · World Bank Open Data</footer>
+  </div>
+  <script type="module" src="./js/app.js?v=20261225a"></script>
+</body>
+</html>
